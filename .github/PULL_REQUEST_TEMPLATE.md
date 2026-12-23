@@ -1,6 +1,6 @@
 ## What changes
 
-<!-- Which tables and records change, and why. Link the issue it resolves. -->
+<!-- Which tables, inputs or pipeline steps change, and why. Link the issue it resolves. -->
 
 ## Sources
 
@@ -9,7 +9,8 @@
 ## Checklist
 
 - [ ] Every changed value cites a public source in the row's source/note fields.
-- [ ] `python scripts/validate.py` passes.
-- [ ] Derived tables were regenerated if core values changed (or the maintainers were asked to regenerate them).
-- [ ] `python scripts/make_data_dictionary.py` was run if a schema changed.
+- [ ] Published CSVs and the DuckDB file were regenerated with `python pipeline/run_all.py` (or the maintainers were asked to rebuild them).
+- [ ] `python pipeline/test_database.py` reports 437 passed.
+- [ ] `sha256sum -c SHA256SUMS.txt` succeeds after any published-file change.
 - [ ] `CHANGELOG.md` has an entry under "Unreleased".
+- [ ] `individual_vehicle` rows were not dropped.

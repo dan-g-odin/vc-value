@@ -1,0 +1,527 @@
+[
+  {
+    "table_name": "core.listings",
+    "row_key": "AKSY@1996",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/902600/000095013196002369/0000950131-96-002369.txt",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $16.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "ATMI@1993",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC CIK or prospectus_ref recorded (pre-EDGAR or reference-only listing)"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "AXXN@1987",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC CIK or prospectus_ref recorded (pre-EDGAR or reference-only listing)"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "BLCM@2014",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1358403/000119312514446724/d788220d424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $19.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "BNGOU@2018",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1411690/000119312518254422/d572381d424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $6.12"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "BOW@2024",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/2002473/000162828024025249/bowheadspecialtyholdingsin.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $17.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "CNCE@2014",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1367920/000119312514051487/d580302d424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $14.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "CYBR@1996",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC CIK or prospectus_ref recorded (pre-EDGAR or reference-only listing)"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "DRRX@2000",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1082038/000101287000005018/0001012870-00-005018.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed offer price $12.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "EXGN@1995",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC CIK or prospectus_ref recorded (pre-EDGAR or reference-only listing)"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "FMCN@2005",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1330017/000114554905001258/u99440b4e424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $17.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "FUV@2017",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1558583/000114420417052990/tv477227_253g2.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $6.50"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "HCP@2021",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1720671/000119312521352796/d205906d424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $80.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "IDYA@2019",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1676725/000119312519155710/d637842d424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $10.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "IKEL@1981",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC CIK or prospectus_ref recorded (pre-EDGAR or reference-only listing)"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "KEYN@1999",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1032761/000104746999037113/0001047469-99-037113.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed offer price $14.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "LCRY@1995",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC CIK or prospectus_ref recorded (pre-EDGAR or reference-only listing)"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "PTUS@1997",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1011632/000092701697001845/0000927016-97-001845.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed offer price $16.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "SEER@2020",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1726445/000162828020017127/seer424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $19.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "SGTX@2020",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1821323/000104746920005656/a2242713z424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $18.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "SNOW@2000",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1101547/000089843000000851/0000898430-00-000851.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed offer price $11.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "VACC@2021",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1828185/000110465921058759/tm2035121-23_424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $17.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "VIR@2019",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1706431/000119312519266864/d755217d424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $20.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "VJET@2013",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1582581/000104746913009745/a2217045z424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $13.00"
+  },
+  {
+    "table_name": "core.listings",
+    "row_key": "WAAS@2016",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1422841/000104746916015976/a2229952z424b4.htm",
+    "verification_note": "Opened 424B prospectus; cover/summary confirms offer price $18.00"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R00666",
+    "verification_status": "unverified_pending",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1366527/000104746918003485/a2235592z424b4.htm",
+    "verification_note": "Opened EDGAR filing; holder='SoftBank' (found=False), stake='' needs manual table check"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R00842",
+    "verification_status": "unverified_pending",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1535379/000162828017004450/cloudera424b4.htm",
+    "verification_note": "Opened EDGAR filing; holder='Glynn' (found=False), stake='1.451%' needs manual table check"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R01186",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R01228",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1505952/000162828018008829/domoinc424b4.htm",
+    "verification_note": "Opened EDGAR filing; confirmed holder 'Zetta' and stake 0.9%"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R01456",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1438423/000089924316031444/0000899243-16-031444.txt",
+    "verification_note": "Opened Form 3 (0000899243-16-031444); confirmed Freescale Semiconductor beneficial ownership filing (shares reported on Form 3; 4.47% derived against IPO share count)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R02158",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R02271",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1811210/000110465921095842/tm2120294d5_8k.htm",
+    "verification_note": "Opened EDGAR filing; confirmed holder 'Saudi' and stake 62.7%"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R02310",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R02432",
+    "verification_status": "unverified_pending",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1891027/000189102725000012/exhibit3112025-q2.htm",
+    "verification_note": "Opened EDGAR filing; holder='SV' (found=False), stake='0.15%' needs manual table check"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R02543",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R03073",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R03171",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R03430",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R03601",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1697500/000089924317013929/0000899243-17-013929.txt",
+    "verification_note": "Opened Form 3 (0000899243-17-013929); confirmed Loadcraft Site Services LLC beneficial ownership filing (shares reported on Form 3; 27.3% derived against IPO share count)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R04080",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1557127/000119312522044365/d257762dsc13g.htm",
+    "verification_note": "Opened Schedule 13G (0001193125-22-044365); confirmed Topiary Capital Fund I LP ~8.1% beneficial ownership"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R04454",
+    "verification_status": "unverified_pending",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1463172/000119312514201860/d727136d424b4.htm",
+    "verification_note": "Opened EDGAR filing; holder='GGV' (found=False), stake='0.942%' needs manual table check"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R04912",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1557883/000104746914008066/a2221679z424b4.htm",
+    "verification_note": "Opened 0001047469-14-008066/a2221679z424b4.htm; confirmed holder 'UCB' & stake 7.5%"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R05120",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R05169",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R05202",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R05405",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R05731",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R05831",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No issuer SEC CIK on exit_ref (private M&A deal or unlinked position)"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R06061",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1900720/000157587225000131/vc059_424b4.htm",
+    "verification_note": "Opened 0001575872-25-000131/vc059_424b4.htm; confirmed holder 'Xiamen' & stake 5.28%"
+  },
+  {
+    "table_name": "core.positions",
+    "row_key": "R06138",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC accession or prospectus_ref on position"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "10x-genomics-inc::D2",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1770787/000119312519243349/d737378d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series D-1' and year 2018"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "aimmune-therapeutics::A",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1631650/000119312515280071/d932346d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series A' and year 2013"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "arcellx-inc::A",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1786205/000119312522029768/d129231d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series A' and year 2018"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "carlsmed-inc::C",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1794546/000095017025098125/carl_-_424b4_-_july_2025.htm",
+    "verification_note": "Opened 424B prospectus (0000950170-25-098125); confirmed 'Series C' and year 2024"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "clearwire-corp::GR",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1285551/000095012307003397/v25599b4e424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Common stock' and year 2004"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "copper-mountain-networks-inc::C",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1031951/000089843099002024/0000898430-99-002024.txt",
+    "verification_note": "Opened 424B prospectus (0000898430-99-002024); confirmed 'Series C' and year 1997"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "doordash-inc::H",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520313884/d752207d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series H' and year 2020"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "durect-corp::A",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1082038/000101287000005018/0001012870-00-005018.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series A-1' and year 1998"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "ecmoho-ltd::A",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1763197/000119312519289154/d637426d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series A' and year 2018"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "gracell-biotechnologies::B3",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1826492/000119312521005025/d33957d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series B-1' and year 2020"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "groupon::G",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1490281/000104746911009142/a2206165z424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series G' and year 2010"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "lyra-therapeutics-inc::A3",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1327273/000119312520131089/d805799d424b4.htm",
+    "verification_note": "Opened 424B prospectus (0001193125-20-131089); confirmed 'Series A-3' and year 2013"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "pinterest-inc::S",
+    "verification_status": "unverified_pending",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1506293/000119312519111067/d697629d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; series='None', year='2009' requires manual table check"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "plx-technology-inc::D",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/850579/000089161899001410/0000891618-99-001410.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series D'"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "revance-therapeutics::E",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1479290/000119312514037802/d513724d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series E-1'"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "roadhouse-grill::A",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1019376/000095017096001077/0000950170-96-001077.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series A' and year 1994"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "rubicon-project::O",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1595974/000119312514128315/d652651d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed round amount $18m"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "sunesis-pharmaceuticals-inc::C3",
+    "verification_status": "unverified_no_edgar_filing",
+    "verified_filing_url": "",
+    "verification_note": "No SEC prospectus_ref on company (private M&A exit or pre-EDGAR listing)"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "tempus-ai::CN",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312524161989/d221145d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed round amount $330m"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "threshold-pharmaceuticals-inc::A",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1183765/000119312505019829/d424b4.htm",
+    "verification_note": "Opened 424B prospectus (0001193125-05-019829); confirmed 'Series A' and year 2001"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "tibco-software-inc::A",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1085280/000101287099002309/0001012870-99-002309.txt",
+    "verification_note": "Opened 424B prospectus (0001012870-99-002309); confirmed 'Series A' and year 1997"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "united-surgical-partners-intl::C",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1101723/000091205701519175/a2051427z424b4.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series C' and year 2000"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "vista-medical-technologies-inc::B",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1035181/000091205797023437/0000912057-97-023437.txt",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series B' and year 1996"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "vor-biopharma-inc::A2",
+    "verification_status": "verified_primary",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1817229/000119312521031436/d942530d424b4.htm",
+    "verification_note": "Opened EDGAR prospectus; confirmed 'Series A-2' and year 2019"
+  },
+  {
+    "table_name": "core.rounds",
+    "row_key": "webull-corporation::B",
+    "verification_status": "unverified_pending",
+    "verified_filing_url": "https://www.sec.gov/Archives/edgar/data/1866364/000121390025031269/ea0238132-6k_webull.htm",
+    "verification_note": "Opened EDGAR prospectus; series='Series B', year='2018' requires manual table check"
+  }
+]

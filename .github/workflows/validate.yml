@@ -20,13 +20,22 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Schema, key and recomputation checks
-        run: python scripts/validate.py
-      - name: Frictionless Data Package validation
-        run: frictionless validate datapackage.json
-      - name: Data dictionary is up to date
-        run: python scripts/make_data_dictionary.py --check
-      - name: SQLite database builds with intact foreign keys
-        run: python scripts/build_sqlite.py --output "$RUNNER_TEMP/check.sqlite"
-      - name: Headline figures reproduce from the core tables
-        run: python examples/recompute_headline.py
+      - name: Verify published file checksums
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Validate packaged database (437 checks)
+        run: python pipeline/test_database.py
+      - name: README quick-start query
+        run: |
+          python -c "
+          import duckdb
+          con = duckdb.connect('database/investment_performance.duckdb', read_only=True)
+          rows = con.execute('''
+              SELECT listing_backing, COUNT(*) AS companies,
+                     ROUND(SUM(primary_exit_value_usd_m)/1000.0, 2) AS exit_value_usd_bn
+              FROM views.company_panel
+              GROUP BY listing_backing
+              ORDER BY companies DESC
+          ''').fetchall()
+          print(rows)
+          assert rows, 'quick-start query returned no rows'
+          "

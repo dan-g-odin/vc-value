@@ -1,7 +1,7 @@
 {
-  "title": "Venture value created per dollar at risk: US venture-backed listings, 2014-2026",
+  "title": "Investment Performance Database (vc-value): Private rounds, IPOs, M&A, post-IPO performance, and institutional holdings",
   "upload_type": "dataset",
-  "description": "<p>Stakes held by venture firms and other institutional investors in 424 US venture-backed listings (January 2014 to June 2026, excluding life sciences), the share of each stake bought from the company, the funds that held them, the fund histories of 180 venture firms, and rankings of firms and fund generations by value created per dollar of capital at risk, with ranges, robustness checks and an annualised comparison with the Nasdaq-100 (QQQ). All values are measured at a fixed performance end date, the close on 2 October 2026.</p><p>Documentation, data dictionary and methodology: https://github.com/dan-g-odin/vc-value</p>",
+  "description": "<p>A rebuilt, auditable five-export investment-performance database covering 5,519 private-backed companies (venture, growth-equity and corporate-backed), 4,488 public listings, 4,968 post-IPO performance horizon observations (measured through 2 October 2026), 1,017 M&amp;A deals, 12,445 private funding rounds, 26,638 round-investor links, 4,331 investor firms, 1,912 funds and 14,995 investor positions. Ships as CSV tables, a DuckDB database and a deterministic rebuild pipeline with 437 automated validation checks.</p><p>Documentation, methodology and known issues: https://github.com/dan-g-odin/vc-value</p>",
   "creators": [
     {
       "name": "Gray, Dan",
@@ -18,23 +18,29 @@
   "license": "cc-by-4.0",
   "keywords": [
     "venture capital",
+    "growth equity",
     "private equity",
     "IPO",
-    "value creation",
-    "fund performance",
-    "public market equivalent",
-    "direct alpha",
+    "M&A",
+    "post-IPO performance",
+    "SEC EDGAR",
+    "institutional holdings",
     "open data"
   ],
-  "version": "1.1.0",
-  "publication_date": "2026-10-26",
+  "version": "2.0.0",
+  "publication_date": "2026-12-23",
   "language": "eng",
   "related_identifiers": [
     {
       "identifier": "https://github.com/dan-g-odin/vc-value",
       "relation": "isSupplementTo",
       "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.23455286",
+      "relation": "isVersionOf",
+      "resource_type": "dataset"
     }
   ],
-  "notes": "Performance end date: the close on 2 October 2026. Holdings of natural persons are not included. v1.1.0 corrects the fund-level attribution of Initialized Capital's stakes in Coinbase, Instacart, Weave and Blend."
+  "notes": "Version 2.0.0 is a ground-up rebuild replacing the v1.1.0 schema. Performance end date for post-IPO observations: 2 October 2026. Unlike v1.1.0, source holder rows are preserved verbatim, including 46 firms and 49 positions classified as individual_vehicle (one founders row and named family trusts). All-versions DOI: 10.5281/zenodo.23455286. Version 1.1.0 remains available from the v1.1.0 Git tag."
 }

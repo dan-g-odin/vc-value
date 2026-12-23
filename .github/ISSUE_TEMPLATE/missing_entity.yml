@@ -1,5 +1,5 @@
-name: Missing listing, firm, fund or stake
-description: Propose a listing, firm, fund vehicle or holding that the dataset does not include.
+name: Missing company, listing, firm, fund or position
+description: Propose a company, listing, firm, fund or investor position that the dataset does not include.
 title: "[Missing] "
 labels: ["missing entity"]
 body:
@@ -7,7 +7,7 @@ body:
     id: kind
     attributes:
       label: What is missing?
-      options: [A stake held by a venture firm in a listing, A fund vehicle in a firm's fund history, A listing in the universe, A firm or holder]
+      options: [A company, A public listing or M&A exit, A funding round or round investor, An investor firm or fund, A holder position in a listing or deal]
     validations:
       required: true
   - type: textarea
@@ -28,4 +28,4 @@ body:
     id: scope
     attributes:
       label: Why it is in scope
-      description: The universe covers US venture-backed listings from January 2014 to June 2026, excluding life sciences; only primary capital in funds counts.
+      description: Version 2.0.0 covers venture-backed, growth-equity-backed and corporate-backed companies across all sectors, including life sciences. Source holder rows, including individual_vehicle classifications, are preserved rather than dropped.

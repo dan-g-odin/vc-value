@@ -1,0 +1,412 @@
+t,c,def,src
+core.companies,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+core.companies,name,readable company name,raw.ipo__listings.name
+core.companies,sector_group,"sector code; mapped from sector_detail: Biotech/Pharma, Medical devices, Health services=LS; Software/SaaS, Software=ENT; Internet/Consumer, Consumer internet=CNI; Fintech=FIN; Hardware & networking, Hardware/Electronics, Semiconductors=HW; Transport/Mobility=LOG; Media/Entertainment=MED; Consumer Goods=CNB; Telecom & infra services=INF; Energy/Climate=ENE; Industrials=IND; Real Estate=RE; Education=EDU; Other=OTH [codes: AI=AI;SEC=security;FIN=fintech;INF=infrastructure, telecom;ADM=adtech, marketing;ENT=enterprise software;CNI=consumer internet;CNB=consumer brands, goods;HW=hardware, semiconductors;MED=media, entertainment;EDU=education;LOG=transport, logistics;RE=real estate;ITS=IT services;LS=life sciences;OTH=other;ENE=energy, climate;IND=industrials]",raw.ipo__profile.sector_group
+core.companies,sector_detail,"finer label (Odin taxonomy); for LS one of Biotech/Pharma, Medical devices, Diagnostics/tools, Health services, Digital health",raw.ipo__profile.sector_detail
+core.companies,hq_country,"ISO 3166 two-letter code; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_country
+core.companies,hq_state,"USPS code, US only; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_state
+core.companies,hq_city,"HQ city; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_city
+core.companies,founded_year,year founded (founded_basis i = incorporation year),raw.ipo__listings.founded_year
+core.companies,founded_basis,basis of founded_year [codes: f=founding;i=incorporation],raw.ipo__listings.founded_basis
+core.companies,status,deal status [codes: C=completed;U=presumed completed;P=pending],raw.ma__deals.status
+core.companies,primary_exit_ref,Earliest exit event key (listing_id or deal_id) for the company,MIN(exit_date) across ipo__listings and ma__deals
+core.companies,primary_exit_type,Type of primary exit (listing or deal),derived from primary_exit_ref
+core.companies,primary_exit_date,"Date of primary exit (listing_date or COALESCE(closed_date, announced_date))",ipo__listings / ma__deals
+core.companies,n_listings,Count of listing events for this company in ipo__listings,COUNT(raw.ipo__listings)
+core.companies,n_deals,Count of private acquisition events for this company in ma__deals,COUNT(raw.ma__deals)
+core.companies,in_ipo,TRUE if company_id appears in ipo__listings,raw.ipo__listings
+core.companies,in_post,TRUE if company_id appears in post__listings_ref,raw.post__listings_ref
+core.companies,in_ma,TRUE if company_id appears in ma__deals,raw.ma__deals
+core.companies,in_fr,TRUE if company_id appears in fr__companies,raw.fr__companies
+core.companies,in_vc,TRUE if company_id appears in vc__companies,raw.vc__companies
+core.companies,fr_depth,Column fr_depth in core.companies,core.companies
+core.companies,private_capital_usd_m,Assembled total private capital raised (US$m) per Section 4 ownership hierarchy,"COALESCE(fr__company_totals.raised_usd_m [where depth=F], ipo__profile.capital_raised_usd_m, ma__deals.capital_raised_usd_m)"
+core.companies,private_capital_src,Source column selected for private_capital_usd_m,pipeline ownership rule
+core.companies,private_capital_fr_usd_m,Total private capital raised from Funding Rounds export (US$m),raw.fr__company_totals.raised_usd_m
+core.companies,private_capital_ipo_usd_m,Total private capital raised from IPO profile (US$m),raw.ipo__profile.capital_raised_usd_m
+core.companies,private_capital_ma_usd_m,Total private capital raised from M&A deals (US$m),raw.ma__deals.capital_raised_usd_m
+core.companies,private_capital_conflict_gt20pct,TRUE if any pair of non-null positive private capital sources differs by >20%,"ABS(a-b)/GREATEST(a,b) > 0.20"
+core.companies,src_export,Source export prefix owning this row,pipeline metadata
+core.companies,src_version,Version of the owning source export from manifest.json,manifest.json
+core.companies,src_table,Source raw table name owning this row,pipeline metadata
+core.companies,src_key,Primary key value in the owning source table,pipeline metadata
+core.rounds,round_id,Composite primary key for round: company_id || '::' || round_key,"raw.fr__rounds.(company_id, round_key)"
+core.rounds,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+core.rounds,round_key,round key,raw.ipo__outbox_fr_rounds.round_key
+core.rounds,close_date,merger closing date,raw.ipo__spac_terms.close_date
+core.rounds,date_basis,"what listing_date is; blank = not known [codes: t=first trading day;p=pricing day;o=offer date, unspecified (Ritter);c=SPAC or merger closing]",raw.ipo__listings.date_basis
+core.rounds,series,series,raw.ipo__outbox_fr_rounds.series
+core.rounds,round_type,Column round_type in core.rounds,core.rounds
+core.rounds,round_type_label,Readable label for code column round_type,code lookup from export dictionary (round_type)
+core.rounds,amount_usd_m,amount usd m,raw.ipo__outbox_fr_rounds.amount_usd_m
+core.rounds,amount_basis,"what amount_usd_m is; read only where the amount is filled [codes: f=a filing;d=Form D amount sold;a=announced;k=computed, shares x price;l=liquidation preference of the series' shares outstanding at the last balance sheet (understates the round if shares were since repurchased or converted)]",raw.fr__rounds.amount_basis
+core.rounds,computed_pre_money_usd_m,Computed pre-money valuation (US$m) where post_money >= amount,post_money_usd_m - amount_usd_m
+core.rounds,post_money_usd_m,"post-money valuation, US$ m (see post_money_basis)",raw.fr__rounds.post_money_usd_m
+core.rounds,post_money_basis,"what post_money_usd_m is [codes: a=announced as post-money;v=announced as a valuation without pre- or post-money, taken as post-money;k=computed, price x shares outstanding after the round;e=estimate]",raw.fr__rounds.post_money_basis
+core.rounds,implied_post_money_usd_m,Column implied_post_money_usd_m in core.rounds,core.rounds
+core.rounds,price_per_share_usd,price per share usd,raw.ipo__outbox_fr_rounds.price_per_share_usd
+core.rounds,price_basis,what offer_price_usd is [codes: o=offer;r=direct-listing reference;s=SPAC US$10.00 reference;c=first-day close;u=unconfirmed],raw.ipo__terms.price_basis
+core.rounds,price_as_issued_usd,"Price per share as issued (US$), populated only where price_basis = 'i'",raw.fr__rounds.price_per_share_usd [price_basis='i']
+core.rounds,price_ipo_basis_usd,"Price per share on IPO share basis (US$), populated only where price_basis = 'x'",raw.fr__rounds.price_per_share_usd [price_basis='x']
+core.rounds,shares_issued,shares issued,raw.ipo__outbox_fr_rounds.shares_issued
+core.rounds,source,source,raw.ipo__sweeps.source
+core.rounds,src_grade,grade of the best source behind the row [codes: A=SEC filing;B=release or named reference dataset;C=press or earlier model run;D=aggregator or pasted],raw.ipo__listings.src_grade
+core.rounds,conf,H = an SEC filing is cited [codes: H;M;L],raw.post__outcomes.conf
+core.rounds,last_private,TRUE for the latest private round strictly prior to primary_exit_date per company,computed per company_id from core.rounds
+core.rounds,gap,"open problems on the row; list [codes: pre_edgar=listed before EDGAR (1996): no free source for terms; no_edgar_pros=CIK found, no final prospectus on EDGAR (paper filer or foreign issuer); no_cik=no EDGAR entity found by full-text or name search; terms_unread=prospectus on record, terms not yet read; pros_unreadable=prospectus found but not readable by web fetch; pros_prelim=only a preliminary prospectus on EDGAR; pros_mismatch=document found did not match the listing; ads_ratio=shares out in ordinary shares, ADS ratio not recorded; spac_terms=SPAC merger without SPAC terms or closing filing; needs_source=rests on memory or an unchecked paste; check=open question in note; unlinked=refers to another file without its export]",raw.ipo__listings.gap
+core.rounds,note,telegraphic; + = full text in the archive,raw.ipo__listings.note
+core.rounds,src_export,Source export prefix owning this row,pipeline metadata
+core.rounds,src_version,Version of the owning source export from manifest.json,manifest.json
+core.rounds,src_table,Source raw table name owning this row,pipeline metadata
+core.rounds,src_key,Primary key value in the owning source table,pipeline metadata
+core.round_investors,round_investor_id,Deterministic primary key for round investor row: company_id || '::' || round_key || '::' || _row_no,raw.fr__round_investors
+core.round_investors,round_id,Composite primary key for round: company_id || '::' || round_key,"raw.fr__rounds.(company_id, round_key)"
+core.round_investors,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+core.round_investors,round_key,round key,raw.ipo__outbox_fr_rounds.round_key
+core.round_investors,firm_id,vc firm_id,raw.ma__outbox_vc_investors.firm_id
+core.round_investors,fund_id,vc fund_id,raw.ma__outbox_vc_investors.fund_id
+core.round_investors,investor_as_stated,investor name as recorded,raw.ma__outbox_vc_investors.investor_as_stated
+core.round_investors,role,role in the round [codes: L=lead;C=co-lead;P=participant],raw.ma__outbox_fr_investors.role
+core.round_investors,is_lead,"TRUE if role in ('L','C'), FALSE if role='P', blank otherwise",raw.fr__round_investors.role
+core.round_investors,amount_usd_m,amount usd m,raw.ipo__outbox_fr_rounds.amount_usd_m
+core.round_investors,shares,"shares the investor bought in the round, on the round's price_basis",raw.fr__round_investors.shares
+core.round_investors,basis,outcome or end basis as recorded; + = archive,raw.post__era_buckets.basis
+core.round_investors,est,Y = amount or shares are an estimate (basis i) [codes: Y],raw.fr__round_investors.est
+core.round_investors,entry_date,"date the investor bought, only where a source gives one that differs from the round's close_date",raw.fr__round_investors.entry_date
+core.round_investors,source,source,raw.ipo__sweeps.source
+core.round_investors,gap,"open problems on the row; list [codes: pre_edgar=listed before EDGAR (1996): no free source for terms; no_edgar_pros=CIK found, no final prospectus on EDGAR (paper filer or foreign issuer); no_cik=no EDGAR entity found by full-text or name search; terms_unread=prospectus on record, terms not yet read; pros_unreadable=prospectus found but not readable by web fetch; pros_prelim=only a preliminary prospectus on EDGAR; pros_mismatch=document found did not match the listing; ads_ratio=shares out in ordinary shares, ADS ratio not recorded; spac_terms=SPAC merger without SPAC terms or closing filing; needs_source=rests on memory or an unchecked paste; check=open question in note; unlinked=refers to another file without its export]",raw.ipo__listings.gap
+core.round_investors,note,telegraphic; + = full text in the archive,raw.ipo__listings.note
+core.round_investors,src_export,Source export prefix owning this row,pipeline metadata
+core.round_investors,src_version,Version of the owning source export from manifest.json,manifest.json
+core.round_investors,src_table,Source raw table name owning this row,pipeline metadata
+core.round_investors,src_key,Primary key value in the owning source table,pipeline metadata
+core.listings,listing_id,ticker at listing@listing year; company_id@year where no ticker. Permanent,raw.ipo__listings.listing_id
+core.listings,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+core.listings,name,readable company name,raw.ipo__listings.name
+core.listings,ticker,ticker at listing (exchange suffix for non-US),raw.ipo__listings.ticker
+core.listings,exchange,exchange at listing; list where listed on two [codes: NYSE;NYSEAm=NYSE American;AMEX;NYSEArca;NYSETX=NYSE Texas;NasdaqGS;NasdaqGM;NasdaqCM=Capital Market (SmallCap Market before 2006);NasdaqNM=National Market (before 2006);Nasdaq=tier not stated;PCX=Pacific Exchange;OTC;TSX;TASE;HKEX;ENXAMS=Euronext Amsterdam;BSE=Boston Stock Exchange],raw.ipo__terms.exchange
+core.listings,listing_date,listing date; its meaning is in date_basis,raw.ipo__listings.listing_date
+core.listings,date_basis,"what listing_date is; blank = not known [codes: t=first trading day;p=pricing day;o=offer date, unspecified (Ritter);c=SPAC or merger closing]",raw.ipo__listings.date_basis
+core.listings,date_basis_label,Readable label for code column date_basis,code lookup from export dictionary (date_basis)
+core.listings,priced_date,pricing day from the prospectus,raw.ipo__listings.priced_date
+core.listings,route,listing route [codes: I=IPO incl. ADS offering;D=direct listing;S=SPAC merger;M=other merger],raw.ipo__listings.route
+core.listings,route_label,Readable label for code column route,code lookup from export dictionary (route)
+core.listings,backing,type of backing [codes: V=venture;G=growth equity;C=corporate],raw.ipo__listings.backing
+core.listings,backing_label,Readable label for code column backing,code lookup from export dictionary (backing)
+core.listings,vc_basis,"why the listing counts as venture- or growth-backed [codes: R=Ritter venture flag;G=Ritter growth-capital flag;F=Founder Collective portfolio (pasted list);O=Odin IPO inputs universe;S=venture holders named at screening (outbox_vc_holders);P=Odin research panels (geography, alpha, eras);U=vc-value universe]",raw.ipo__listings.vc_basis
+core.listings,depth,research depth; the set column for default sources [codes: F=terms read from the final prospectus or closing filing;R=terms from reference sources only;I=identity only],raw.ipo__listings.depth
+core.listings,cik,SEC CIK of the issuer,raw.ipo__listings.cik
+core.listings,us_investor,at least one US venture or growth investor [codes: Y;N],raw.ipo__listings.us_investor
+core.listings,offer_price_usd,"US$ per listed share or ADS, on price_basis",raw.ipo__terms.offer_price_usd
+core.listings,price_basis,what offer_price_usd is [codes: o=offer;r=direct-listing reference;s=SPAC US$10.00 reference;c=first-day close;u=unconfirmed],raw.ipo__terms.price_basis
+core.listings,shares_offered_m,"shares or ADSs offered in the base deal, millions, incl. secondary",raw.ipo__terms.shares_offered_m
+core.listings,option_shares_m,"underwriters' option, millions",raw.ipo__terms.option_shares_m
+core.listings,shares_out_m,"shares outstanding after the offering (SPAC: after closing), millions, all classes, in shares_out_unit",raw.ipo__terms.shares_out_m
+core.listings,shares_out_unit,unit of shares_out_m [codes: u=listed unit;o=ordinary shares;t=trading unit],raw.ipo__terms.shares_out_unit
+core.listings,secondary_shares_m,"shares sold by selling holders, millions (inside shares_offered_m)",raw.ipo__terms.secondary_shares_m
+core.listings,gross_proceeds_usd_m,Column gross_proceeds_usd_m in core.listings,core.listings
+core.listings,equity_value_usd_m,Column equity_value_usd_m in core.listings,core.listings
+core.listings,lockup_days,"main lock-up period for officers, directors and holders, days",raw.ipo__terms.lockup_days
+core.listings,lockup_release,"early-release type [codes: N=none;E=earnings-based, covers funds;E-=earnings-based, not funds;P=price-only]",raw.ipo__terms.lockup_release
+core.listings,underwriters,"underwriters on the cover in cover order; list; other banks by short name [codes: AGP=A.G.P./Alliance Global Partners; Allen=Allen & Company; BRiley=B. Riley; Barc=Barclays; Bear=Bear Stearns; Blair=William Blair; BofA=BofA Securities / Merrill Lynch (from 2009; before 2009 BofA = Banc of America Securities and Merrill = Merrill Lynch in rows read from 8 Nov 2026, while earlier rows may show BofA for Merrill Lynch); CLKing=C.L. King; CS=Credit Suisse; CSFB=Credit Suisse First Boston; CapOne=Capital One; ChinaRen=China Renaissance; Citi=Citigroup; Cowen=Cowen / TD Cowen; CraigH=Craig-Hallum; DB=Deutsche Bank; DLJ=Donaldson, Lufkin & Jenrette; Dain=Dain Rauscher (Wessels); Davidson=D.A. Davidson; DrexelH=Drexel Hamilton; EFHutton=EF Hutton; GS=Goldman Sachs; H&Q=Hambrecht & Quist; JMP=JMP / Citizens JMP; JPM=J.P. Morgan; Jef=Jefferies; LakeSt=Lake Street; Leerink=Leerink / SVB Leerink; MS=Morgan Stanley; NatSec=National Securities; Opco=Oppenheimer; Piper=Piper Jaffray / Piper Sandler; RayJay=Raymond James; RobStephens=Robertson Stephens; Seelaus=R. Seelaus; SocGen=Société Générale; TDSec=TD Securities; Truist=Truist / SunTrust Robinson Humphrey; WF=Wells Fargo; WRHambrecht=WR Hambrecht + Co; Weisel=Thomas Weisel Partners]",raw.ipo__terms.underwriters
+core.listings,dual_class,more than one share class with different votes at listing [codes: Y;N],raw.ipo__terms.dual_class
+core.listings,ads_ratio,ordinary shares per ADS or trading unit,raw.ipo__terms.ads_ratio
+core.listings,prospectus_ref,final prospectus or closing filing as accession/file (accession alone where the file is not recorded); open at sec.gov/Archives/edgar/data/{cik}/{accession without dashes}/{file} (a closing filing made by the SPAC: under spac_cik),raw.ipo__terms.prospectus_ref
+core.listings,prospectus_form,"form of prospectus_ref [codes: 424B1;424B2;424B3;424B5;424B=variant not recorded;CL=SPAC or merger closing filing (8-K, 6-K or 20-F);497=prospectus of a closed-end fund or BDC (Rule 497)]",raw.ipo__terms.prospectus_form
+core.listings,founded_year,year founded (founded_basis i = incorporation year),raw.ipo__listings.founded_year
+core.listings,age_at_listing,Column age_at_listing in core.listings,core.listings
+core.listings,sector_group,"sector code; mapped from sector_detail: Biotech/Pharma, Medical devices, Health services=LS; Software/SaaS, Software=ENT; Internet/Consumer, Consumer internet=CNI; Fintech=FIN; Hardware & networking, Hardware/Electronics, Semiconductors=HW; Transport/Mobility=LOG; Media/Entertainment=MED; Consumer Goods=CNB; Telecom & infra services=INF; Energy/Climate=ENE; Industrials=IND; Real Estate=RE; Education=EDU; Other=OTH [codes: AI=AI;SEC=security;FIN=fintech;INF=infrastructure, telecom;ADM=adtech, marketing;ENT=enterprise software;CNI=consumer internet;CNB=consumer brands, goods;HW=hardware, semiconductors;MED=media, entertainment;EDU=education;LOG=transport, logistics;RE=real estate;ITS=IT services;LS=life sciences;OTH=other;ENE=energy, climate;IND=industrials]",raw.ipo__profile.sector_group
+core.listings,sector_detail,"finer label (Odin taxonomy); for LS one of Biotech/Pharma, Medical devices, Diagnostics/tools, Health services, Digital health",raw.ipo__profile.sector_detail
+core.listings,hq_country,"ISO 3166 two-letter code; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_country
+core.listings,hq_state,"USPS code, US only; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_state
+core.listings,hq_city,"HQ city; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_city
+core.listings,capital_raised_usd_m,"private capital raised before the exit, US$m; where the panels lack it, equity paid in before the offering per the final prospectus's Dilution table (prov s DIL); x = no such table",raw.ipo__profile.capital_raised_usd_m
+core.listings,ttm_revenue_usd_m,"revenue for the twelve months to the latest period in the final prospectus's summary table (fiscal year where no comparable interim), US$m at the prospectus's convenience rate; 0 = no revenue; x = no total revenue line (finance)",raw.ipo__profile.ttm_revenue_usd_m
+core.listings,sic,"SEC SIC code; sector_group in the export falls back to this mapping where sector_group is blank [codes: first match: 2833-2836=LS; 3826,3829,8071=LS; 3841-3845,3851=LS; 8000-8099=LS; 8731=LS; 7370-7379=ENT; 6141,6153,6199,6211=FIN; 3570-3579,3600-3699=HW; 4800-4899=INF; 5961=CNI; 4000-4799=LOG; 2700-2799,7800-7849=MED; 2000-2399,3900-3999,5000-5999=CNB; 2860,4900-4999=ENE; 6500-6799=RE; 8200-8299=EDU; 1000-1799,2400-3999=IND; else OTH]",raw.ipo__profile.sic
+core.listings,cusip,"CUSIP at listing as given in Ritter's file (9 characters with the check digit, or 8 without it)",raw.ipo__profile.cusip
+core.listings,spac_name,SPAC merged with,raw.ipo__spac_terms.spac_name
+core.listings,spac_close_date,Column spac_close_date in core.listings,core.listings
+core.listings,spac_pipe_usd_m,Column spac_pipe_usd_m in core.listings,core.listings
+core.listings,spac_pipe_shares_m,Column spac_pipe_shares_m in core.listings,core.listings
+core.listings,spac_redeemed_shares_m,Column spac_redeemed_shares_m in core.listings,core.listings
+core.listings,spac_ticker,spac ticker,raw.ipo__spac_terms.spac_ticker
+core.listings,spac_cik,spac cik,raw.ipo__spac_terms.spac_cik
+core.listings,outcome,"how the listed life ended [codes: A=acquired;P=taken private;M=merged for stock;B=bankrupt;L=liquidated;D=delisted, still quoted;U=unknown]",raw.post__outcomes.outcome
+core.listings,outcome_label,Readable label for code column outcome,code lookup from export dictionary (outcome)
+core.listings,end_date,"completion, plan-effective, delisting or last-trade date",raw.post__outcomes.end_date
+core.listings,counterparty,acquirer or buyer as named in the source,raw.post__outcomes.counterparty
+core.listings,consideration,form of consideration [codes: c=cash;s=stock;m=cash and stock;v=cash plus a CVR],raw.post__outcomes.consideration
+core.listings,cash_per_unit_usd,cash per share as listed at the exit,raw.post__outcomes.cash_per_unit_usd
+core.listings,stock_ratio,counterparty shares per share,raw.post__outcomes.stock_ratio
+core.listings,counterparty_close_usd,counterparty close on the completion date unless prov or note says otherwise,raw.post__outcomes.counterparty_close_usd
+core.listings,other_per_unit_usd,"other value per share: special dividends, paid CVRs, spin-off shares",raw.post__outcomes.other_per_unit_usd
+core.listings,counterparty_ticker,ticker of the counterparty stock,raw.post__outcomes.counterparty_ticker
+core.listings,src_grade,grade of the best source behind the row [codes: A=SEC filing;B=release or named reference dataset;C=press or earlier model run;D=aggregator or pasted],raw.ipo__listings.src_grade
+core.listings,gap,"open problems on the row; list [codes: pre_edgar=listed before EDGAR (1996): no free source for terms; no_edgar_pros=CIK found, no final prospectus on EDGAR (paper filer or foreign issuer); no_cik=no EDGAR entity found by full-text or name search; terms_unread=prospectus on record, terms not yet read; pros_unreadable=prospectus found but not readable by web fetch; pros_prelim=only a preliminary prospectus on EDGAR; pros_mismatch=document found did not match the listing; ads_ratio=shares out in ordinary shares, ADS ratio not recorded; spac_terms=SPAC merger without SPAC terms or closing filing; needs_source=rests on memory or an unchecked paste; check=open question in note; unlinked=refers to another file without its export]",raw.ipo__listings.gap
+core.listings,note,telegraphic; + = full text in the archive,raw.ipo__listings.note
+core.listings,src_export,Source export prefix owning this row,pipeline metadata
+core.listings,src_version,Version of the owning source export from manifest.json,manifest.json
+core.listings,src_table,Source raw table name owning this row,pipeline metadata
+core.listings,src_key,Primary key value in the owning source table,pipeline metadata
+core.post_ipo,listing_id,ticker at listing@listing year; company_id@year where no ticker. Permanent,raw.ipo__listings.listing_id
+core.post_ipo,horizon_code,Column horizon_code in core.post_ipo,core.post_ipo
+core.post_ipo,horizon_label,Readable label for code column horizon,code lookup from export dictionary (horizon)
+core.post_ipo,horizon_date,Column horizon_date in core.post_ipo,core.post_ipo
+core.post_ipo,px_date,date of px when not the rule date (exit date for X at y2),raw.post__px.px_date
+core.post_ipo,quoted_price_usd,Column quoted_price_usd in core.post_ipo,core.post_ipo
+core.post_ipo,split_factor_f,Column split_factor_f in core.post_ipo,core.post_ipo
+core.post_ipo,price_basis,what offer_price_usd is [codes: o=offer;r=direct-listing reference;s=SPAC US$10.00 reference;c=first-day close;u=unconfirmed],raw.ipo__terms.price_basis
+core.post_ipo,price_basis_label,Readable label for code column price_basis,code lookup from export dictionary (price_basis)
+core.post_ipo,offer_used_usd,offer the returns use: IPO Data offer_price_usd on its price_basis (o offer; r direct-listing reference; s SPAC $10 reference); $10.00 for SPAC mergers without one; local offer × FX for C rows (prov); imported ipo export v3.1 2026-12-09,raw.post__listings_ref.offer_used_usd
+core.post_ipo,stock_multiple_s,Column stock_multiple_s in core.post_ipo,core.post_ipo
+core.post_ipo,qqq_multiple_q,Column qqq_multiple_q in core.post_ipo,core.post_ipo
+core.post_ipo,computed_s_from_px_f,"Computed stock multiple from quoted price, split factor, and offer price","(quoted_price_usd * split_factor_f) / COALESCE(ipo__terms.offer_price_usd, post__listings_ref.offer_used_usd)"
+core.post_ipo,computed_value_vs_qqq,Computed stock multiple relative to Nasdaq-100 (QQQ) multiple,stock_multiple_s / qqq_multiple_q
+core.post_ipo,computed_alpha_pts,Computed excess return in multiple points (x100) vs Nasdaq-100,(stock_multiple_s - qqq_multiple_q) * 100
+core.post_ipo,computed_years_listed,Computed years elapsed from listing_date to horizon_date,"DATEDIFF('day', listing_date, horizon_date) / 365.25"
+core.post_ipo,computed_annualised_vs_qqq,Computed annualised outperformance vs Nasdaq-100,(stock_multiple_s / qqq_multiple_q)^(1 / computed_years_listed) - 1
+core.post_ipo,computed_market_value_usd_m,Computed implied market value (US$m) holding share count constant at listing level; understates value where shares were issued later,core.listings.equity_value_usd_m * stock_multiple_s
+core.post_ipo,src_export,Source export prefix owning this row,pipeline metadata
+core.post_ipo,src_version,Version of the owning source export from manifest.json,manifest.json
+core.post_ipo,src_table,Source raw table name owning this row,pipeline metadata
+core.post_ipo,src_key,Primary key value in the owning source table,pipeline metadata
+core.deals,deal_id,"deal id: year of announcement (else closing) at creation + ""-"" + company_id; frozen",raw.ma__deals.deal_id
+core.deals,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+core.deals,name,readable company name,raw.ipo__listings.name
+core.deals,acquirer,buyer as named at announcement (the unit that bought),raw.ma__deals.acquirer
+core.deals,acquirer_key,"slug of the ultimate buyer, same on all its deals",raw.ma__deals.acquirer_key
+core.deals,acquirer_type,"buyer type at announcement [codes: pub=US-listed;fsec=foreign SEC filer;for=foreign, not an SEC filer;pvt=private company;pe=PE firm]",raw.ma__deals.acquirer_type
+core.deals,acquirer_ticker,US ticker of the listed buyer or parent at announcement,raw.ma__deals.acquirer_ticker
+core.deals,acquirer_parent,"owner of the buying unit, listed parent or sponsor; list",raw.ma__deals.acquirer_parent
+core.deals,announced_date,announcement date,raw.ma__deals.announced_date
+core.deals,closed_date,closing date; see closed_basis when not from a dated source,raw.ma__deals.closed_date
+core.deals,closed_basis,why closed_date is partial [codes: fyYYYY=completion shown in the acquirer filing for fiscal year YYYY;rYYYY-YYYY=completion reported only as a range],raw.ma__deals.closed_basis
+core.deals,status,deal status [codes: C=completed;U=presumed completed;P=pending],raw.ma__deals.status
+core.deals,status_label,Readable label for code column status,code lookup from export dictionary (status)
+core.deals,value_usd_m,"headline or signing value, US$ m",raw.ma__deals.value_usd_m
+core.deals,value_basis,"Classification of position value: filed, modelled, pilot, or computed_hold (never mixed unlabelled)","derived from proceeds_usd_m, proceeds_basis, vc_set, pilot_id, stake_after_pct"
+core.deals,value_type,value type where the source says [codes: q=equity;e=enterprise],raw.ma__deals.value_type
+core.deals,value_scope,what the value covers [codes: c=whole company;s=stake bought],raw.ma__deals.value_scope
+core.deals,value_scope_label,Readable label for code column value_scope,code lookup from export dictionary (value_scope)
+core.deals,value_local_m,"value in the disclosed currency, millions",raw.ma__deals.value_local_m
+core.deals,value_ccy,ISO 4217 code of value_local_m,raw.ma__deals.value_ccy
+core.deals,stake_pct,share of the company bought; ? unknown; - not applicable,raw.ma__deals.stake_pct
+core.deals,upfront_usd_m,"upfront payment, US$ m",raw.ma__deals.upfront_usd_m
+core.deals,contingent_max_usd_m,"maximum contingent payments, US$ m",raw.ma__deals.contingent_max_usd_m
+core.deals,cash_pct,cash share of consideration where stated,raw.ma__deals.cash_pct
+core.deals,consideration,form of consideration [codes: c=cash;s=stock;m=cash and stock;v=cash plus a CVR],raw.post__outcomes.consideration
+core.deals,terms,terms,raw.ipo__coverage.terms
+core.deals,backing,type of backing [codes: V=venture;G=growth equity;C=corporate],raw.ipo__listings.backing
+core.deals,sector_group,"sector code; mapped from sector_detail: Biotech/Pharma, Medical devices, Health services=LS; Software/SaaS, Software=ENT; Internet/Consumer, Consumer internet=CNI; Fintech=FIN; Hardware & networking, Hardware/Electronics, Semiconductors=HW; Transport/Mobility=LOG; Media/Entertainment=MED; Consumer Goods=CNB; Telecom & infra services=INF; Energy/Climate=ENE; Industrials=IND; Real Estate=RE; Education=EDU; Other=OTH [codes: AI=AI;SEC=security;FIN=fintech;INF=infrastructure, telecom;ADM=adtech, marketing;ENT=enterprise software;CNI=consumer internet;CNB=consumer brands, goods;HW=hardware, semiconductors;MED=media, entertainment;EDU=education;LOG=transport, logistics;RE=real estate;ITS=IT services;LS=life sciences;OTH=other;ENE=energy, climate;IND=industrials]",raw.ipo__profile.sector_group
+core.deals,sector_detail,"finer label (Odin taxonomy); for LS one of Biotech/Pharma, Medical devices, Diagnostics/tools, Health services, Digital health",raw.ipo__profile.sector_detail
+core.deals,hq_country,"ISO 3166 two-letter code; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_country
+core.deals,hq_state,"USPS code, US only; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_state
+core.deals,hq_city,"HQ city; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_city
+core.deals,founded_year,year founded (founded_basis i = incorporation year),raw.ipo__listings.founded_year
+core.deals,capital_raised_usd_m,"private capital raised before the exit, US$m; where the panels lack it, equity paid in before the offering per the final prospectus's Dilution table (prov s DIL); x = no such table",raw.ipo__profile.capital_raised_usd_m
+core.deals,us_investor,at least one US venture or growth investor [codes: Y;N],raw.ipo__listings.us_investor
+core.deals,booked_consideration_usd_m,"consideration the acquirer booked, US$ m",raw.ma__booked.booked_consideration_usd_m
+core.deals,booked_goodwill_usd_m,"goodwill booked, US$ m",raw.ma__booked.booked_goodwill_usd_m
+core.deals,booked_period,filing and period that report it,raw.ma__booked.booked_period
+core.deals,booked_ref,"SEC document, where the deal cites one",raw.ma__booked.booked_ref
+core.deals,conf,H = an SEC filing is cited [codes: H;M;L],raw.post__outcomes.conf
+core.deals,src_grade,grade of the best source behind the row [codes: A=SEC filing;B=release or named reference dataset;C=press or earlier model run;D=aggregator or pasted],raw.ipo__listings.src_grade
+core.deals,gap,"open problems on the row; list [codes: pre_edgar=listed before EDGAR (1996): no free source for terms; no_edgar_pros=CIK found, no final prospectus on EDGAR (paper filer or foreign issuer); no_cik=no EDGAR entity found by full-text or name search; terms_unread=prospectus on record, terms not yet read; pros_unreadable=prospectus found but not readable by web fetch; pros_prelim=only a preliminary prospectus on EDGAR; pros_mismatch=document found did not match the listing; ads_ratio=shares out in ordinary shares, ADS ratio not recorded; spac_terms=SPAC merger without SPAC terms or closing filing; needs_source=rests on memory or an unchecked paste; check=open question in note; unlinked=refers to another file without its export]",raw.ipo__listings.gap
+core.deals,note,telegraphic; + = full text in the archive,raw.ipo__listings.note
+core.deals,src_export,Source export prefix owning this row,pipeline metadata
+core.deals,src_version,Version of the owning source export from manifest.json,manifest.json
+core.deals,src_table,Source raw table name owning this row,pipeline metadata
+core.deals,src_key,Primary key value in the owning source table,pipeline metadata
+core.firms,firm_id,vc firm_id,raw.ma__outbox_vc_investors.firm_id
+core.firms,name,readable company name,raw.ipo__listings.name
+core.firms,holder_type,"A5 holder type, once per firm [codes: venture;growth;crossover;corporate_vc;corporate;pe;hedge_fund;mutual_fund;sovereign;family_office;bank;accelerator;individual_vehicle;acquirer_prior_stake;other;unknown]",raw.vc__firms.holder_type
+core.firms,core_venture,vc-value holder_type is core_venture [codes: Y;N;-=not in vc-value],raw.vc__firms.core_venture
+core.firms,parent_firm_id,parent of a separately managed arm,raw.vc__firms.parent_firm_id
+core.firms,type_detail,finer label behind holder_type other; ; list [codes: lp_coinvestor;venture_debt;endowment;fund_of_funds;wealth_manager;foundation;pension],raw.vc__firms.type_detail
+core.firms,note,telegraphic; + = full text in the archive,raw.ipo__listings.note
+core.firms,src_export,Source export prefix owning this row,pipeline metadata
+core.firms,src_version,Version of the owning source export from manifest.json,manifest.json
+core.firms,src_table,Source raw table name owning this row,pipeline metadata
+core.firms,src_key,Primary key value in the owning source table,pipeline metadata
+core.funds,fund_id,vc fund_id,raw.ma__outbox_vc_investors.fund_id
+core.funds,firm_id,vc firm_id,raw.ma__outbox_vc_investors.firm_id
+core.funds,fund_name,Column fund_name in core.funds,core.funds
+core.funds,vintage,vintage year,raw.vc__funds.vintage
+core.funds,committed_usd_m,committed capital,raw.vc__funds.committed_usd_m
+core.funds,committed_src,Column committed_src in core.funds,core.funds
+core.funds,size_group,Column size_group in core.funds,core.funds
+core.funds,strategy,strategy as recorded [codes: early;growth;multi;seed;late;other],raw.vc__funds.strategy
+core.funds,strategy_src,Column strategy_src in core.funds,core.funds
+core.funds,source,source,raw.ipo__sweeps.source
+core.funds,src_export,Source export prefix owning this row,pipeline metadata
+core.funds,src_version,Version of the owning source export from manifest.json,manifest.json
+core.funds,src_table,Source raw table name owning this row,pipeline metadata
+core.funds,src_key,Primary key value in the owning source table,pipeline metadata
+core.positions,rel_id,holding id R+5 digits,raw.vc__relationships.rel_id
+core.positions,firm_id,vc firm_id,raw.ma__outbox_vc_investors.firm_id
+core.positions,fund_id,vc fund_id,raw.ma__outbox_vc_investors.fund_id
+core.positions,exit_ref,filing behind the outcome: sec:{cik}/{accession}/{file} or URL,raw.post__outcomes.exit_ref
+core.positions,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+core.positions,entry_round,Column entry_round in core.positions,core.positions
+core.positions,entry_date,"date the investor bought, only where a source gives one that differs from the round's close_date",raw.fr__round_investors.entry_date
+core.positions,entry_price_usd,Column entry_price_usd in core.positions,core.positions
+core.positions,entry_price_basis,Column entry_price_basis in core.positions,core.positions
+core.positions,entry_amount_usd_m,Column entry_amount_usd_m in core.positions,core.positions
+core.positions,entry_basis,Provenance of entry_round/entry_date (fr_first_round when derived from first round in core.round_investors),core.round_investors + core.rounds
+core.positions,stake_pct,share of the company bought; ? unknown; - not applicable,raw.ma__deals.stake_pct
+core.positions,stake_basis,"denominator of stake_pct (and of shares unless shares_basis) [codes: l=at listing;b=before the offering (pre-offering or as filed in an earlier table);a=after closing or post-offering;c=of the target, as converted (M&A);f=first 13F after listing]",raw.vc__relationships.stake_basis
+core.positions,stake_basis_label,Readable label for code column stake_basis,code lookup from export dictionary (stake_basis)
+core.positions,stake_before_pct,Holder stake (%) before offering (populated where stake_basis='b'),raw.vc__relationships.stake_pct [stake_basis='b']
+core.positions,stake_after_pct,"Holder stake (%) after offering / at listing / M&A closing (populated where stake_basis IN ('a','l','c'))","raw.vc__relationships.stake_pct [stake_basis IN ('a','l','c')]"
+core.positions,shares,"shares the investor bought in the round, on the round's price_basis",raw.fr__round_investors.shares
+core.positions,shares_basis,denominator of shares where it differs from stake_basis [codes: l;b;a;c;f],raw.vc__relationships.shares_basis
+core.positions,proceeds_usd_m,"holder proceeds or stake value at the deal price, as filed (M&A)",raw.vc__relationships.proceeds_usd_m
+core.positions,proceeds_basis,"how proceeds_usd_m was reached [codes: rs=registered acquirer shares x reference price;pv=pct of target x deal value;sv=shares share x value;se=earn-out shares share x value;sg=shares grossed up;sx=shares x price at close;rp=reported proceeds;src=as in source;dm=not valued, de minimis]",raw.vc__relationships.proceeds_basis
+core.positions,acquirer_shares,acquirer shares received or registered,raw.ma__outbox_vc_holder_lines.acquirer_shares
+core.positions,value_basis,"Classification of position value: filed, modelled, pilot, or computed_hold (never mixed unlabelled)","derived from proceeds_usd_m, proceeds_basis, vc_set, pilot_id, stake_after_pct"
+core.positions,computed_hold_exit_usd_m,Computed holding value at exit (US$m) ONLY where proceeds_usd_m is blank and stake_after_pct exists; assumes nothing sold,(stake_pct / 100) * equity_value_usd_m
+core.positions,computed_hold_y2_usd_m,Computed holding value at 2-year horizon (US$m) ONLY where proceeds_usd_m is blank; assumes nothing sold,(stake_pct / 100) * equity_value_usd_m * post_ipo[y2].stock_multiple_s
+core.positions,computed_hold_end_usd_m,Computed holding value at data date / exit (US$m) ONLY where proceeds_usd_m is blank; assumes nothing sold,(stake_pct / 100) * equity_value_usd_m * post_ipo[end].stock_multiple_s
+core.positions,computed_return_on_entry_x,"Computed return multiple on entry (offer/entry_price on IPO basis, else equity_value/round post_money)",offer_price_usd / entry_price_ipo_basis_usd OR equity_value_usd_m / entry_post_money_usd_m
+core.positions,computed_return_basis,Basis of computed_return_on_entry_x: price_ipo_basis or valuation (valuation overstates by later dilution),computed formula indicator
+core.positions,conf,H = an SEC filing is cited [codes: H;M;L],raw.post__outcomes.conf
+core.positions,src_grade,grade of the best source behind the row [codes: A=SEC filing;B=release or named reference dataset;C=press or earlier model run;D=aggregator or pasted],raw.ipo__listings.src_grade
+core.positions,holder_as_filed,holder as named in the filing,raw.ma__outbox_vc_holder_lines.holder_as_filed
+core.positions,evidence_ref,"form and accession (fnN = footnote), sec: document, or IRA/424B4/8-K/S-4/resale/13F",raw.vc__relationships.evidence_ref
+core.positions,vc_set,Column vc_set in core.positions,core.positions
+core.positions,vc_set_label,Readable label for code column vc_set,code lookup from export dictionary (vc_set)
+core.positions,fund_basis,how the fund was attributed [codes: named_vehicle=fund named in a source;investment_window=fund inferred from entry year;uncertain=more than one fund possible],raw.ma__outbox_vc_investors.fund_basis
+core.positions,fund_conf,confidence in fund_id [codes: H;M;L],raw.vc__relationships.fund_conf
+core.positions,vehicle,VEH vehicle name(s) outside the fund files; ; list,raw.vc__relationships.vehicle
+core.positions,primary_share,whether the stake was bought from the company [codes: c=primary confirmed;l=primary likely;s=secondary or mostly secondary;n=not established;p=position only],raw.vc__relationships.primary_share
+core.positions,ira,named in the investors' rights agreement [codes: v=verified name match;n=named in the agreement schedule;r=raw substring match only],raw.vc__relationships.ira
+core.positions,board_seat,board seat at listing [codes: Y;N;L=likely;R=right only;U=unknown],raw.vc__relationships.board_seat
+core.positions,est,Y = amount or shares are an estimate (basis i) [codes: Y],raw.fr__round_investors.est
+core.positions,pilot_id,small-holder pilot line id,raw.vc__relationships.pilot_id
+core.positions,gap,"open problems on the row; list [codes: pre_edgar=listed before EDGAR (1996): no free source for terms; no_edgar_pros=CIK found, no final prospectus on EDGAR (paper filer or foreign issuer); no_cik=no EDGAR entity found by full-text or name search; terms_unread=prospectus on record, terms not yet read; pros_unreadable=prospectus found but not readable by web fetch; pros_prelim=only a preliminary prospectus on EDGAR; pros_mismatch=document found did not match the listing; ads_ratio=shares out in ordinary shares, ADS ratio not recorded; spac_terms=SPAC merger without SPAC terms or closing filing; needs_source=rests on memory or an unchecked paste; check=open question in note; unlinked=refers to another file without its export]",raw.ipo__listings.gap
+core.positions,note,telegraphic; + = full text in the archive,raw.ipo__listings.note
+core.positions,src_export,Source export prefix owning this row,pipeline metadata
+core.positions,src_version,Version of the owning source export from manifest.json,manifest.json
+core.positions,src_table,Source raw table name owning this row,pipeline metadata
+core.positions,src_key,Primary key value in the owning source table,pipeline metadata
+views.company_panel,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+views.company_panel,name,readable company name,raw.ipo__listings.name
+views.company_panel,sector_group,"sector code; mapped from sector_detail: Biotech/Pharma, Medical devices, Health services=LS; Software/SaaS, Software=ENT; Internet/Consumer, Consumer internet=CNI; Fintech=FIN; Hardware & networking, Hardware/Electronics, Semiconductors=HW; Transport/Mobility=LOG; Media/Entertainment=MED; Consumer Goods=CNB; Telecom & infra services=INF; Energy/Climate=ENE; Industrials=IND; Real Estate=RE; Education=EDU; Other=OTH [codes: AI=AI;SEC=security;FIN=fintech;INF=infrastructure, telecom;ADM=adtech, marketing;ENT=enterprise software;CNI=consumer internet;CNB=consumer brands, goods;HW=hardware, semiconductors;MED=media, entertainment;EDU=education;LOG=transport, logistics;RE=real estate;ITS=IT services;LS=life sciences;OTH=other;ENE=energy, climate;IND=industrials]",raw.ipo__profile.sector_group
+views.company_panel,sector_detail,"finer label (Odin taxonomy); for LS one of Biotech/Pharma, Medical devices, Diagnostics/tools, Health services, Digital health",raw.ipo__profile.sector_detail
+views.company_panel,hq_country,"ISO 3166 two-letter code; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_country
+views.company_panel,hq_state,"USPS code, US only; SEC business address at the sweep date (current, not at listing)",raw.ipo__profile.hq_state
+views.company_panel,founded_year,year founded (founded_basis i = incorporation year),raw.ipo__listings.founded_year
+views.company_panel,status,deal status [codes: C=completed;U=presumed completed;P=pending],raw.ma__deals.status
+views.company_panel,primary_exit_ref,Earliest exit event key (listing_id or deal_id) for the company,MIN(exit_date) across ipo__listings and ma__deals
+views.company_panel,primary_exit_type,Type of primary exit (listing or deal),derived from primary_exit_ref
+views.company_panel,primary_exit_date,"Date of primary exit (listing_date or COALESCE(closed_date, announced_date))",ipo__listings / ma__deals
+views.company_panel,n_listings,Count of listing events for this company in ipo__listings,COUNT(raw.ipo__listings)
+views.company_panel,n_deals,Count of private acquisition events for this company in ma__deals,COUNT(raw.ma__deals)
+views.company_panel,in_ipo,TRUE if company_id appears in ipo__listings,raw.ipo__listings
+views.company_panel,in_post,TRUE if company_id appears in post__listings_ref,raw.post__listings_ref
+views.company_panel,in_ma,TRUE if company_id appears in ma__deals,raw.ma__deals
+views.company_panel,in_fr,TRUE if company_id appears in fr__companies,raw.fr__companies
+views.company_panel,in_vc,TRUE if company_id appears in vc__companies,raw.vc__companies
+views.company_panel,fr_depth,Column fr_depth in views.company_panel,views.company_panel
+views.company_panel,private_capital_usd_m,Assembled total private capital raised (US$m) per Section 4 ownership hierarchy,"COALESCE(fr__company_totals.raised_usd_m [where depth=F], ipo__profile.capital_raised_usd_m, ma__deals.capital_raised_usd_m)"
+views.company_panel,private_capital_src,Source column selected for private_capital_usd_m,pipeline ownership rule
+views.company_panel,private_capital_fr_usd_m,Total private capital raised from Funding Rounds export (US$m),raw.fr__company_totals.raised_usd_m
+views.company_panel,private_capital_ipo_usd_m,Total private capital raised from IPO profile (US$m),raw.ipo__profile.capital_raised_usd_m
+views.company_panel,private_capital_ma_usd_m,Total private capital raised from M&A deals (US$m),raw.ma__deals.capital_raised_usd_m
+views.company_panel,private_capital_conflict_gt20pct,TRUE if any pair of non-null positive private capital sources differs by >20%,"ABS(a-b)/GREATEST(a,b) > 0.20"
+views.company_panel,n_rounds,Column n_rounds in views.company_panel,views.company_panel
+views.company_panel,first_round_date,Column first_round_date in views.company_panel,views.company_panel
+views.company_panel,last_round_date,Column last_round_date in views.company_panel,views.company_panel
+views.company_panel,last_private_round_key,Column last_private_round_key in views.company_panel,views.company_panel
+views.company_panel,last_private_date,Column last_private_date in views.company_panel,views.company_panel
+views.company_panel,last_private_series,Column last_private_series in views.company_panel,views.company_panel
+views.company_panel,last_private_amount_usd_m,Column last_private_amount_usd_m in views.company_panel,views.company_panel
+views.company_panel,last_private_post_money_usd_m,Column last_private_post_money_usd_m in views.company_panel,views.company_panel
+views.company_panel,last_private_post_money_src,Column last_private_post_money_src in views.company_panel,views.company_panel
+views.company_panel,listing_ticker,Column listing_ticker in views.company_panel,views.company_panel
+views.company_panel,listing_exchange,Column listing_exchange in views.company_panel,views.company_panel
+views.company_panel,listing_route,Column listing_route in views.company_panel,views.company_panel
+views.company_panel,listing_route_label,Readable label for code column listing_route,code lookup from export dictionary (listing_route)
+views.company_panel,listing_backing,Column listing_backing in views.company_panel,views.company_panel
+views.company_panel,offer_price_usd,"US$ per listed share or ADS, on price_basis",raw.ipo__terms.offer_price_usd
+views.company_panel,gross_proceeds_usd_m,Column gross_proceeds_usd_m in views.company_panel,views.company_panel
+views.company_panel,equity_value_usd_m,Column equity_value_usd_m in views.company_panel,views.company_panel
+views.company_panel,listing_outcome,Column listing_outcome in views.company_panel,views.company_panel
+views.company_panel,listing_outcome_label,Readable label for code column listing_outcome,code lookup from export dictionary (listing_outcome)
+views.company_panel,listing_end_date,Column listing_end_date in views.company_panel,views.company_panel
+views.company_panel,listing_counterparty,Column listing_counterparty in views.company_panel,views.company_panel
+views.company_panel,y2_date,Column y2_date in views.company_panel,views.company_panel
+views.company_panel,y2_s,Column y2_s in views.company_panel,views.company_panel
+views.company_panel,y2_q,Column y2_q in views.company_panel,views.company_panel
+views.company_panel,y2_value_vs_qqq,Column y2_value_vs_qqq in views.company_panel,views.company_panel
+views.company_panel,y2_alpha_pts,Column y2_alpha_pts in views.company_panel,views.company_panel
+views.company_panel,y2_market_value_usd_m,Column y2_market_value_usd_m in views.company_panel,views.company_panel
+views.company_panel,end_horizon_date,Column end_horizon_date in views.company_panel,views.company_panel
+views.company_panel,end_s,Column end_s in views.company_panel,views.company_panel
+views.company_panel,end_q,Column end_q in views.company_panel,views.company_panel
+views.company_panel,end_value_vs_qqq,Column end_value_vs_qqq in views.company_panel,views.company_panel
+views.company_panel,end_alpha_pts,Column end_alpha_pts in views.company_panel,views.company_panel
+views.company_panel,end_annualised_vs_qqq,Column end_annualised_vs_qqq in views.company_panel,views.company_panel
+views.company_panel,end_market_value_usd_m,Column end_market_value_usd_m in views.company_panel,views.company_panel
+views.company_panel,deal_acquirer,Column deal_acquirer in views.company_panel,views.company_panel
+views.company_panel,deal_status,Column deal_status in views.company_panel,views.company_panel
+views.company_panel,deal_value_usd_m,Column deal_value_usd_m in views.company_panel,views.company_panel
+views.company_panel,deal_value_scope,Column deal_value_scope in views.company_panel,views.company_panel
+views.company_panel,primary_exit_value_usd_m,Column primary_exit_value_usd_m in views.company_panel,views.company_panel
+views.company_panel,computed_ipo_vs_last_private_x,Computed IPO equity value divided by last private post-money valuation,equity_value_usd_m / last_private_post_money_usd_m
+views.company_panel,computed_ipo_value_per_private_dollar,Computed IPO equity value divided by total private capital raised,equity_value_usd_m / private_capital_usd_m
+views.company_panel,n_positions,Column n_positions in views.company_panel,views.company_panel
+views.company_panel,n_distinct_firms,Column n_distinct_firms in views.company_panel,views.company_panel
+views.position_panel,rel_id,holding id R+5 digits,raw.vc__relationships.rel_id
+views.position_panel,firm_id,vc firm_id,raw.ma__outbox_vc_investors.firm_id
+views.position_panel,firm_name,Column firm_name in views.position_panel,views.position_panel
+views.position_panel,holder_type,"A5 holder type, once per firm [codes: venture;growth;crossover;corporate_vc;corporate;pe;hedge_fund;mutual_fund;sovereign;family_office;bank;accelerator;individual_vehicle;acquirer_prior_stake;other;unknown]",raw.vc__firms.holder_type
+views.position_panel,type_detail,finer label behind holder_type other; ; list [codes: lp_coinvestor;venture_debt;endowment;fund_of_funds;wealth_manager;foundation;pension],raw.vc__firms.type_detail
+views.position_panel,fund_id,vc fund_id,raw.ma__outbox_vc_investors.fund_id
+views.position_panel,fund_name,Column fund_name in views.position_panel,views.position_panel
+views.position_panel,fund_vintage,Column fund_vintage in views.position_panel,views.position_panel
+views.position_panel,fund_committed_usd_m,Column fund_committed_usd_m in views.position_panel,views.position_panel
+views.position_panel,fund_size_group,Column fund_size_group in views.position_panel,views.position_panel
+views.position_panel,exit_ref,filing behind the outcome: sec:{cik}/{accession}/{file} or URL,raw.post__outcomes.exit_ref
+views.position_panel,company_id,"company key, frozen 2026-11-10 (slug of the name at creation); changes only via id_changes",raw.ipo__listings.company_id
+views.position_panel,company_name,Column company_name in views.position_panel,views.position_panel
+views.position_panel,sector_group,"sector code; mapped from sector_detail: Biotech/Pharma, Medical devices, Health services=LS; Software/SaaS, Software=ENT; Internet/Consumer, Consumer internet=CNI; Fintech=FIN; Hardware & networking, Hardware/Electronics, Semiconductors=HW; Transport/Mobility=LOG; Media/Entertainment=MED; Consumer Goods=CNB; Telecom & infra services=INF; Energy/Climate=ENE; Industrials=IND; Real Estate=RE; Education=EDU; Other=OTH [codes: AI=AI;SEC=security;FIN=fintech;INF=infrastructure, telecom;ADM=adtech, marketing;ENT=enterprise software;CNI=consumer internet;CNB=consumer brands, goods;HW=hardware, semiconductors;MED=media, entertainment;EDU=education;LOG=transport, logistics;RE=real estate;ITS=IT services;LS=life sciences;OTH=other;ENE=energy, climate;IND=industrials]",raw.ipo__profile.sector_group
+views.position_panel,exit_type,Column exit_type in views.position_panel,views.position_panel
+views.position_panel,exit_date,"date of exit_ref: listing_date, or the sale's closed_date (announced_date where blank)",raw.fr__companies.exit_date
+views.position_panel,exit_value_usd_m,Column exit_value_usd_m in views.position_panel,views.position_panel
+views.position_panel,entry_round,Column entry_round in views.position_panel,views.position_panel
+views.position_panel,entry_date,"date the investor bought, only where a source gives one that differs from the round's close_date",raw.fr__round_investors.entry_date
+views.position_panel,entry_price_usd,Column entry_price_usd in views.position_panel,views.position_panel
+views.position_panel,entry_price_basis,Column entry_price_basis in views.position_panel,views.position_panel
+views.position_panel,entry_amount_usd_m,Column entry_amount_usd_m in views.position_panel,views.position_panel
+views.position_panel,entry_basis,Provenance of entry_round/entry_date (fr_first_round when derived from first round in core.round_investors),core.round_investors + core.rounds
+views.position_panel,stake_pct,share of the company bought; ? unknown; - not applicable,raw.ma__deals.stake_pct
+views.position_panel,stake_basis,"denominator of stake_pct (and of shares unless shares_basis) [codes: l=at listing;b=before the offering (pre-offering or as filed in an earlier table);a=after closing or post-offering;c=of the target, as converted (M&A);f=first 13F after listing]",raw.vc__relationships.stake_basis
+views.position_panel,stake_basis_label,Readable label for code column stake_basis,code lookup from export dictionary (stake_basis)
+views.position_panel,stake_before_pct,Holder stake (%) before offering (populated where stake_basis='b'),raw.vc__relationships.stake_pct [stake_basis='b']
+views.position_panel,stake_after_pct,"Holder stake (%) after offering / at listing / M&A closing (populated where stake_basis IN ('a','l','c'))","raw.vc__relationships.stake_pct [stake_basis IN ('a','l','c')]"
+views.position_panel,shares,"shares the investor bought in the round, on the round's price_basis",raw.fr__round_investors.shares
+views.position_panel,proceeds_usd_m,"holder proceeds or stake value at the deal price, as filed (M&A)",raw.vc__relationships.proceeds_usd_m
+views.position_panel,proceeds_basis,"how proceeds_usd_m was reached [codes: rs=registered acquirer shares x reference price;pv=pct of target x deal value;sv=shares share x value;se=earn-out shares share x value;sg=shares grossed up;sx=shares x price at close;rp=reported proceeds;src=as in source;dm=not valued, de minimis]",raw.vc__relationships.proceeds_basis
+views.position_panel,value_basis,"Classification of position value: filed, modelled, pilot, or computed_hold (never mixed unlabelled)","derived from proceeds_usd_m, proceeds_basis, vc_set, pilot_id, stake_after_pct"
+views.position_panel,computed_hold_exit_usd_m,Computed holding value at exit (US$m) ONLY where proceeds_usd_m is blank and stake_after_pct exists; assumes nothing sold,(stake_pct / 100) * equity_value_usd_m
+views.position_panel,computed_hold_y2_usd_m,Computed holding value at 2-year horizon (US$m) ONLY where proceeds_usd_m is blank; assumes nothing sold,(stake_pct / 100) * equity_value_usd_m * post_ipo[y2].stock_multiple_s
+views.position_panel,computed_hold_end_usd_m,Computed holding value at data date / exit (US$m) ONLY where proceeds_usd_m is blank; assumes nothing sold,(stake_pct / 100) * equity_value_usd_m * post_ipo[end].stock_multiple_s
+views.position_panel,computed_return_on_entry_x,"Computed return multiple on entry (offer/entry_price on IPO basis, else equity_value/round post_money)",offer_price_usd / entry_price_ipo_basis_usd OR equity_value_usd_m / entry_post_money_usd_m
+views.position_panel,computed_return_basis,Basis of computed_return_on_entry_x: price_ipo_basis or valuation (valuation overstates by later dilution),computed formula indicator
+views.position_panel,y2_s,Column y2_s in views.position_panel,views.position_panel
+views.position_panel,y2_q,Column y2_q in views.position_panel,views.position_panel
+views.position_panel,end_s,Column end_s in views.position_panel,views.position_panel
+views.position_panel,end_q,Column end_q in views.position_panel,views.position_panel
+views.position_panel,conf,H = an SEC filing is cited [codes: H;M;L],raw.post__outcomes.conf
+views.position_panel,src_grade,grade of the best source behind the row [codes: A=SEC filing;B=release or named reference dataset;C=press or earlier model run;D=aggregator or pasted],raw.ipo__listings.src_grade
+views.position_panel,holder_as_filed,holder as named in the filing,raw.ma__outbox_vc_holder_lines.holder_as_filed
+views.position_panel,evidence_ref,"form and accession (fnN = footnote), sec: document, or IRA/424B4/8-K/S-4/resale/13F",raw.vc__relationships.evidence_ref
+views.position_panel,vc_set,Column vc_set in views.position_panel,views.position_panel
+views.position_panel,vehicle,VEH vehicle name(s) outside the fund files; ; list,raw.vc__relationships.vehicle
+views.position_panel,gap,"open problems on the row; list [codes: pre_edgar=listed before EDGAR (1996): no free source for terms; no_edgar_pros=CIK found, no final prospectus on EDGAR (paper filer or foreign issuer); no_cik=no EDGAR entity found by full-text or name search; terms_unread=prospectus on record, terms not yet read; pros_unreadable=prospectus found but not readable by web fetch; pros_prelim=only a preliminary prospectus on EDGAR; pros_mismatch=document found did not match the listing; ads_ratio=shares out in ordinary shares, ADS ratio not recorded; spac_terms=SPAC merger without SPAC terms or closing filing; needs_source=rests on memory or an unchecked paste; check=open question in note; unlinked=refers to another file without its export]",raw.ipo__listings.gap
+views.benchmark_series,benchmark_code,Column benchmark_code in views.benchmark_series,views.benchmark_series
+views.benchmark_series,date,date,raw.ipo__id_changes.date
+views.benchmark_series,close_value,Column close_value in views.benchmark_series,views.benchmark_series
+views.benchmark_series,source,source,raw.ipo__sweeps.source
+views.benchmark_series,src_table,Source raw table name owning this row,pipeline metadata

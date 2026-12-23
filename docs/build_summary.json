@@ -1,0 +1,663 @@
+{
+  "db_path": "/workspace/investment_db/2026-12-21/investment_performance.duckdb",
+  "core_counts": {
+    "companies": 5519,
+    "listings": 4488,
+    "post_ipo": 4968,
+    "deals": 1017,
+    "rounds": 12445,
+    "round_investors": 26638,
+    "firms": 4331,
+    "funds": 1912,
+    "positions": 14995
+  },
+  "view_counts": {
+    "company_panel": 5519,
+    "position_panel": 14995
+  },
+  "csv_counts": {
+    "companies.csv": 5519,
+    "rounds.csv": 12445,
+    "round_investors.csv": 26638,
+    "listings.csv": 4488,
+    "post_ipo.csv": 4968,
+    "deals.csv": 1017,
+    "firms.csv": 4331,
+    "funds.csv": 1912,
+    "positions.csv": 14995,
+    "company_panel.csv": 5519,
+    "position_panel.csv": 14995,
+    "benchmark_series.csv": 568,
+    "conflicts.csv": 953,
+    "gaps.csv": 29303,
+    "orphans.csv": 246,
+    "overrides.csv": 11,
+    "supplements_benchmarks.csv": 158,
+    "supplements_funds.csv": 6144,
+    "supplements_firms.csv": 2396,
+    "supplements_positions.csv": 8858
+  },
+  "version_diff": {
+    "upgrades": [
+      {
+        "prefix": "ipo",
+        "old_version": "2.5",
+        "old_as_of": "2026-11-11",
+        "new_version": "3.2",
+        "new_as_of": "2026-12-11",
+        "tables": [
+          {
+            "table": "ipo__coverage",
+            "old_rows": 4,
+            "new_rows": 4,
+            "added": 0,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [
+              "revenue",
+              "cusip"
+            ],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__derived_listing",
+            "old_rows": 4472,
+            "new_rows": 4488,
+            "added": 16,
+            "removed": 0,
+            "changed": 513,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [
+              "hq_region"
+            ],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__dict",
+            "old_rows": 149,
+            "new_rows": 151,
+            "added": 2,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__financials",
+            "old_rows": 248,
+            "new_rows": 248,
+            "added": 0,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__id_changes",
+            "old_rows": 3,
+            "new_rows": 10,
+            "added": 7,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__listings",
+            "old_rows": 4472,
+            "new_rows": 4488,
+            "added": 16,
+            "removed": 0,
+            "changed": 2226,
+            "material_overwrites": 3,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__open_work",
+            "old_rows": 15,
+            "new_rows": 15,
+            "added": 0,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__profile",
+            "old_rows": 2898,
+            "new_rows": 4488,
+            "added": 1590,
+            "removed": 0,
+            "changed": 2804,
+            "material_overwrites": 1,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__prov",
+            "old_rows": 5636,
+            "new_rows": 9423,
+            "added": 3787,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__screened",
+            "old_rows": 441,
+            "new_rows": 632,
+            "added": 191,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__sources",
+            "old_rows": 45,
+            "new_rows": 48,
+            "added": 3,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__spac_terms",
+            "old_rows": 101,
+            "new_rows": 103,
+            "added": 2,
+            "removed": 0,
+            "changed": 1,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__sweeps",
+            "old_rows": 11,
+            "new_rows": 21,
+            "added": 10,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__tables",
+            "old_rows": 16,
+            "new_rows": 16,
+            "added": 0,
+            "removed": 0,
+            "changed": 0,
+            "material_overwrites": 0,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          },
+          {
+            "table": "ipo__terms",
+            "old_rows": 2826,
+            "new_rows": 2842,
+            "added": 16,
+            "removed": 0,
+            "changed": 322,
+            "material_overwrites": 1,
+            "unexplained": 0,
+            "added_cols": [],
+            "removed_cols": []
+          }
+        ],
+        "material_changes": [
+          {
+            "table": "ipo__listings",
+            "kind": "value_overwrite",
+            "key": "BKSY@2021",
+            "field": "company_id",
+            "old": "osprey-tech-acq-corp",
+            "new": "blacksky-technology",
+            "reason": "ipo__id_changes(->blacksky-technology): the key was the SPAC's; asked by the Post-IPO export v12.7 (outbox_ipo_fixes)",
+            "explained": true
+          },
+          {
+            "table": "ipo__listings",
+            "kind": "value_overwrite",
+            "key": "IVII@2003",
+            "field": "listing_date",
+            "old": "2003-07-16",
+            "new": "2003-07-17",
+            "reason": "ipo__prov(c): first trade per the Q2 2003 10-Q (Post-IPO export v12.7)",
+            "explained": true
+          },
+          {
+            "table": "ipo__listings",
+            "kind": "value_overwrite",
+            "key": "ONXS@1999",
+            "field": "listing_date",
+            "old": "1999-02-11",
+            "new": "1999-02-12",
+            "reason": "ipo__prov(c): first trade per the FY2000 10-K (Post-IPO export v12.7)",
+            "explained": true
+          },
+          {
+            "table": "ipo__profile",
+            "kind": "value_overwrite",
+            "key": "ENRD@2026",
+            "field": "hq_country",
+            "old": "US",
+            "new": "SE",
+            "reason": "ipo__prov(c): SEC record of the SPAC's CIK; replaced by the listed company's record (no country code in the record)",
+            "explained": true
+          },
+          {
+            "table": "ipo__terms",
+            "kind": "value_overwrite",
+            "key": "BBTX@2026",
+            "field": "exchange",
+            "old": "Nasdaq",
+            "new": "NasdaqGS",
+            "reason": "ipo__prov(c): tier from the 424B4 cover",
+            "explained": true
+          }
+        ],
+        "unexplained_count": 0
+      }
+    ]
+  },
+  "supplements": {
+    "source": "github:dan-g-odin/vc-value@v1.1.0",
+    "supplements_firms_rows": 2396,
+    "supplements_positions_rows": 8858,
+    "fund_generations_total": 1789,
+    "exact_matches_vc_funds": 637,
+    "filled_vintage": 0,
+    "filled_committed_usd_m": 157,
+    "filled_strategy": 242,
+    "new_funds_for_core_firms": 1149,
+    "supplements_funds_rows": 6144,
+    "benchmark_raw_rows": 162,
+    "benchmark_skipped_overlap": 4,
+    "supplements_benchmarks_rows": 158
+  },
+  "overrides": {
+    "applied": 11,
+    "adopted_upstream": 0,
+    "conflicts": [],
+    "records": [
+      {
+        "table": "core.rounds",
+        "key": "nio-inc::A4",
+        "column": "close_date",
+        "old": "0215-05-06",
+        "new": "2015-05-06",
+        "status": "active"
+      },
+      {
+        "table": "core.listings",
+        "key": "KLAR@2025",
+        "column": "shares_out_m",
+        "old": "717.855065",
+        "new": "377.255045",
+        "status": "active"
+      },
+      {
+        "table": "core.listings",
+        "key": "KLAR@2025",
+        "column": "equity_value_usd_m",
+        "old": "28714.203",
+        "new": "15090.202",
+        "status": "active"
+      },
+      {
+        "table": "core.companies",
+        "key": "rlx-technology-inc",
+        "column": "private_capital_usd_m",
+        "old": "0.005",
+        "new": "424.0",
+        "status": "active"
+      },
+      {
+        "table": "core.companies",
+        "key": "vaxxinity-inc",
+        "column": "private_capital_usd_m",
+        "old": "338.854592",
+        "new": "227.1",
+        "status": "active"
+      },
+      {
+        "table": "core.rounds",
+        "key": "metsera-inc::B",
+        "column": "amount_usd_m",
+        "old": "306.499954",
+        "new": "215.0",
+        "status": "active"
+      },
+      {
+        "table": "core.companies",
+        "key": "metsera-inc",
+        "column": "private_capital_usd_m",
+        "old": "648.299954",
+        "new": "536.5",
+        "status": "active"
+      },
+      {
+        "table": "core.companies",
+        "key": "carbonite-inc",
+        "column": "founded_year",
+        "old": "2006",
+        "new": "2005",
+        "status": "active"
+      },
+      {
+        "table": "core.companies",
+        "key": "china-finance-online-co-ltd",
+        "column": "founded_year",
+        "old": "2001",
+        "new": "1998",
+        "status": "active"
+      },
+      {
+        "table": "core.companies",
+        "key": "nextcard-inc",
+        "column": "founded_year",
+        "old": "1997",
+        "new": "1996",
+        "status": "active"
+      },
+      {
+        "table": "core.companies",
+        "key": "star-media-network-inc",
+        "column": "founded_year",
+        "old": "1999",
+        "new": "1996",
+        "status": "active"
+      }
+    ]
+  },
+  "checks": {
+    "check_1_row_counts": {
+      "pass": false,
+      "details": [
+        {
+          "core": "core.companies",
+          "core_n": 5519,
+          "raw": "union(ipo,ma,fr)",
+          "raw_n": 5519,
+          "ok": true
+        },
+        {
+          "core": "core.listings",
+          "core_n": 4488,
+          "raw": "raw.ipo__listings",
+          "raw_n": 4488,
+          "ok": true
+        },
+        {
+          "core": "core.post_ipo",
+          "core_n": 4968,
+          "raw": "raw.post__px",
+          "raw_n": 4968,
+          "ok": true
+        },
+        {
+          "core": "core.deals",
+          "core_n": 1017,
+          "raw": "raw.ma__deals",
+          "raw_n": 1017,
+          "ok": true
+        },
+        {
+          "core": "core.rounds",
+          "core_n": 12445,
+          "raw": "raw.fr__rounds",
+          "raw_n": 12445,
+          "ok": true
+        },
+        {
+          "core": "core.round_investors",
+          "core_n": 26638,
+          "raw": "raw.fr__round_investors",
+          "raw_n": 26638,
+          "ok": true
+        },
+        {
+          "core": "core.firms",
+          "core_n": 4331,
+          "raw": "raw.vc__firms",
+          "raw_n": 1935,
+          "ok": false
+        },
+        {
+          "core": "core.positions",
+          "core_n": 14995,
+          "raw": "raw.vc__relationships",
+          "raw_n": 6137,
+          "ok": false
+        },
+        {
+          "core": "core.funds",
+          "core_n": 1912,
+          "raw": "vc__funds+sup_vcv",
+          "raw_n": 1912,
+          "ok": true
+        }
+      ]
+    },
+    "check_2_uniqueness": {
+      "pass": true,
+      "pk_strict_pass": true,
+      "firm_fund_exit_dup_groups": 22,
+      "details": {
+        "company_id": {
+          "total": 5519,
+          "distinct": 5519,
+          "duplicates": 0,
+          "ok": true
+        },
+        "listing_id": {
+          "total": 4488,
+          "distinct": 4488,
+          "duplicates": 0,
+          "ok": true
+        },
+        "deal_id": {
+          "total": 1017,
+          "distinct": 1017,
+          "duplicates": 0,
+          "ok": true
+        },
+        "firm_id": {
+          "total": 4331,
+          "distinct": 4331,
+          "duplicates": 0,
+          "ok": true
+        },
+        "fund_id": {
+          "total": 1912,
+          "distinct": 1912,
+          "duplicates": 0,
+          "ok": true
+        },
+        "rel_id (positions PK)": {
+          "total": 14995,
+          "distinct": 14995,
+          "duplicates": 0,
+          "ok": true
+        },
+        "firm_id+fund_id+exit_ref": {
+          "total": 14995,
+          "distinct": 14965,
+          "duplicates": 30,
+          "ok": false
+        }
+      }
+    },
+    "check_3_referential_integrity": {
+      "pass": true,
+      "total_orphans": 246,
+      "breakdown": [
+        {
+          "child": "core.positions",
+          "parent": "core.listings|core.deals",
+          "reason": "exit_ref_not_in_active_ipo_or_ma",
+          "count": 4
+        },
+        {
+          "child": "core.positions",
+          "parent": "core.listings|core.deals",
+          "reason": "placeholder_dash_no_exit_ref",
+          "count": 66
+        },
+        {
+          "child": "core.post_ipo",
+          "parent": "core.listings",
+          "reason": "post_listing_not_in_active_ipo",
+          "count": 176
+        }
+      ]
+    },
+    "check_4_offer_price": {
+      "pass": true,
+      "mismatches": 0,
+      "sample": []
+    },
+    "check_5_return_crosscheck": {
+      "pass": true,
+      "checked": 4774,
+      "exceptions_gt1pct": 0,
+      "sample": []
+    },
+    "check_6_combined_stake": {
+      "pass": true,
+      "exceptions_gt100pct": 0,
+      "sample": []
+    },
+    "check_7_date_order": {
+      "pass": false,
+      "total_violations": 18,
+      "breakdown": {
+        "date_order_founded_after_first_round": 17,
+        "date_order_last_private_ge_exit": 1
+      }
+    },
+    "check_8_fidelity": {
+      "pass": true,
+      "details": [
+        {
+          "field": "listings.offer_price_usd",
+          "lost": 0,
+          "invented": 0,
+          "ok": true
+        },
+        {
+          "field": "listings.equity_value_usd_m",
+          "lost": 0,
+          "invented": 0,
+          "ok": true
+        },
+        {
+          "field": "deals.value_usd_m",
+          "lost": 0,
+          "invented": 0,
+          "ok": true
+        },
+        {
+          "field": "rounds.amount_usd_m",
+          "lost": 0,
+          "invented": 0,
+          "ok": true
+        },
+        {
+          "field": "positions.stake_pct",
+          "lost": 0,
+          "invented": 0,
+          "ok": true
+        },
+        {
+          "field": "positions.proceeds_usd_m",
+          "lost": 0,
+          "invented": 0,
+          "ok": true
+        },
+        {
+          "field": "post_ipo.stock_multiple_s",
+          "lost": 0,
+          "invented": 0,
+          "ok": true
+        }
+      ]
+    },
+    "check_9_scale": {
+      "pass": true,
+      "listings": 4488,
+      "post_listings_ref": 2883,
+      "post_end_priced": 2579,
+      "deals": 1017,
+      "benchmarks": {
+        "listings": 3021,
+        "priced_to_data_date": 2782,
+        "deals": 986
+      }
+    },
+    "check_10_audit_sample": {
+      "pass": true,
+      "sample_size": 75,
+      "verified_primary": 48,
+      "discrepancy_found": 0,
+      "file": "/workspace/investment_db/2026-12-21/audit_sample.csv"
+    },
+    "check_11_reproducibility": {
+      "pass": true,
+      "files_checked": 22,
+      "mismatches": [],
+      "hashes": {
+        "audit_sample.csv": "3ddf7c5e31727430b87b1bf66805b926f2f0e79d24c6d4f8a0af0d92e6529b62",
+        "benchmark_series.csv": "9cf64516162d9412383c9c38bb6af2a9da35343976b036e9a0d1a4eeab3e6cd1",
+        "companies.csv": "45616b0cf935560d7c63706cfea933ef73feda2406edb6242a0f7b3b14770ff5",
+        "company_panel.csv": "d29ac9eb296072f8929eb2f9f3d998ced932301112793cd782cbed3cffc63826",
+        "conflicts.csv": "4a8a78e09a3fff9cb53277a580b13d76353441b176bf9229e0147e23ca46ba91",
+        "deals.csv": "e5c46dc1f873ef236589f5086ebee87b13def5517d0842ebb41acf6121d3eeab",
+        "dictionary.csv": "7cdd5d69cb4eb63ba64f119c68cc559bb422f3068ab79ef0866c4f949897eb97",
+        "firms.csv": "118371ac7d531b7c807c2a55df14886be63b037294e5c4c0a4961f23fec9a737",
+        "funds.csv": "8bc01853c9ea4f6875daa5955abe6e815429ad0db0362f54c3475c6605040e0f",
+        "gaps.csv": "5365b09686b83c8041368adab1866c725360b09ae69db51fbab9834e22e5888a",
+        "listings.csv": "aabf5cd50227aa29190b9cbb43173789a195ffac6d1350545b865109a2f3bb98",
+        "orphans.csv": "78ac47f1409f3f6d1791a4e70040c0c74744f79d8fd55151a14c9ca02a986681",
+        "overrides.csv": "181c11336d0ac6e543b783c2a98aa8831fedd1c6f3216993b92e2e9f2bc5e673",
+        "position_panel.csv": "4991f648d9804a03b1c798176c8d42bb7707496622caae96423e5f4774c9c634",
+        "positions.csv": "d5b36caa747097cf68feb9df49d79cdc05a23ce01d782de34321e22893bd58df",
+        "post_ipo.csv": "f481e32b9c0bf9bbc641750496522af00406951eaf16217c379cc6a87f6888f2",
+        "round_investors.csv": "749ba48a64c834b8d1f2ca06fefa15d52241eba196726b2cb4e6fb906c3c203d",
+        "rounds.csv": "8f4ad7fc508b593f2a6bbf80b85d5fe9e053607bab0376a32b9fa6b5190906a4",
+        "supplements_benchmarks.csv": "3e98da171e3b56b77821d3ecf68227b113af65b006366cb183b06479b8750373",
+        "supplements_firms.csv": "5b60d5ccdbf5f319b10288d7fc003dc9d2afabf293bfa6e7bbc229b55a0e961f",
+        "supplements_funds.csv": "4101a582044d4af296695b51107a1195255bb53286493ef2691d54d4b122b85b",
+        "supplements_positions.csv": "da2745386b873459a1727e755c73ba8729b14c25df32ed98d97bb5104d21e526"
+      }
+    }
+  }
+}

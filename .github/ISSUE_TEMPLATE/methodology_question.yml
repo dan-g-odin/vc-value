@@ -7,7 +7,7 @@ body:
     id: topic
     attributes:
       label: Topic
-      options: [Headline measure and consistency adjustment, Capital at risk and timing weights, Primary versus secondary shares, Fund-level attribution, Firm classification, Annualised measure and QQQ benchmark, Universe and coverage, Other]
+      options: [Company backing and universe, Holder classification including individual_vehicle, Position values and stake basis, Post-IPO performance and the 2 October 2026 end date, Funding rounds and round investors, M&A deals, Supplement and override rules, Gap research and reviewed skips, Other]
     validations:
       required: true
   - type: textarea
