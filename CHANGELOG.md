@@ -1,6 +1,28 @@
 # Changelog
 
-All notable changes to the dataset are recorded here. Versions follow the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
+All notable changes to the dataset are recorded here. Major versions indicate a change of method, scope, end date, or schema that breaks comparability or existing code.
+
+## [2.0.0] - 2026-12-23
+
+**Major rebuild replacing the v1.1.0 file structure and schema.** This release rebuilds `vc-value` from the ground up into a comprehensive, auditable five-export investment-performance database with deterministic rebuild scripts, full provenance, and a 437-check validation suite. Version 1.1.0 remains available via the `v1.1.0` Git tag and GitHub release for users who need the earlier schema or tables.
+
+### Scope & Architecture Changes
+- **Unified five-export relational database** combining Funding Rounds (`fr` v1.79, as of 2026-12-11), IPOs (`ipo` v3.2, as of 2026-12-11; with prior `ipo` v2.5 retained verbatim in `raw`), M&A (`ma` v4.49, as of 2026-12-16), Post-IPO Performance (`post` v12.7, built 2026-12-10, data date 2026-10-02), and VC Firm Portfolios (`vc` v2.7, as of 2026-12-11), plus `vc-value` v1.1.0 reference supplements and primary-filing SEC EDGAR holder supplements.
+- **Broadened company scope:** Covers venture-backed, growth-equity-backed, and corporate-backed companies across all sectors (including life sciences). Growth-equity and corporate-backed companies are explicitly retained in scope.
+- **Tier-1 zero-holder gap research completed (Batches 1–201):** Added **8,858** primary-filing supplement positions (`SUP00001`–`SUP08858`) and **2,396** supplement firms from SEC EDGAR IPO/direct-listing prospectuses, resolving **2,196** exits ($1,322.267bn resolved exit equity; $574.842bn pipeline-computed holdings). All 1,809 remaining Tier-1 zero-holder gaps have been reviewed and logged in `inputs/gaps_reviewed_skipped.csv`.
+- **Reproducible pipeline & DuckDB artifact:** Added `pipeline/` scripts (with repo-relative paths), `inputs/` raw exports and research files, `database/investment_performance.duckdb` (~60 MB), `datapackage.json`, `docs/schema.sql`, `docs/dictionary.csv`, and `pipeline/test_database.py` (437/437 checks passing).
+
+### Verified Row Counts (v2.0.0, build 2026-12-21)
+- **Core tables:** `companies.csv` (5,519), `rounds.csv` (12,445), `round_investors.csv` (26,638), `listings.csv` (4,488), `post_ipo.csv` (4,968), `deals.csv` (1,017), `firms.csv` (4,331), `funds.csv` (1,912), `positions.csv` (14,995).
+- **Analytical views:** `company_panel.csv` (5,519), `position_panel.csv` (14,995), `benchmark_series.csv` (568).
+- **Operations & audit tables:** `conflicts.csv` (953), `gaps.csv` (29,303), `orphans.csv` (246), `overrides.csv` (11 active verified overrides), `audit_sample.csv` (75).
+- **Supplement tables:** `supplements_positions.csv` (8,858), `supplements_firms.csv` (2,396), `supplements_funds.csv` (6,144), `supplements_benchmarks.csv` (158).
+
+### Disclosures & Known Issues
+- **Individual-vehicle & natural-person holdings:** Unlike v1.1.0, which omitted natural-person holder lines, v2.0.0 preserves source rows verbatim. `core.firms` contains 46 firms (49 positions) with `holder_type = 'individual_vehicle'`, including 1 explicit natural-person founders row (`fam:founders-bhavin-shah-306-163-and-vaibhav-nivargi`, `R02509` in Moveworks), 14 named trusts (16 positions), 1 family limited partnership, and 30 personal/founder holding companies (31 positions). See `docs/LIMITATIONS_AND_KNOWN_ISSUES.md` for the full inventory.
+- **Disclosed judgment calls & lower-tier gaps:** Documented in `docs/LIMITATIONS_AND_KNOWN_ISSUES.md` without rewriting source records.
+
+---
 
 ## [1.1.0] - 2026-10-26
 

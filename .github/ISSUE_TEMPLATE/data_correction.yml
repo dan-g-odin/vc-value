@@ -1,5 +1,5 @@
 name: Data correction
-description: Report a value that is wrong or out of date (a stake, a fund size, a primary share, a date).
+description: Report a value that is wrong or out of date (a stake, a fund size, a share count, a date).
 title: "[Correction] "
 labels: ["data correction"]
 body:
@@ -7,26 +7,27 @@ body:
     attributes:
       value: |
         Thanks for helping improve the data. Corrections need a **public source** (an SEC filing, a fund announcement, a press report).
-        Values are measured at the fixed end date (the close on 2 October 2026), so later price moves are not corrections.
+        Post-IPO values are measured through 2 October 2026, so later price moves are not corrections.
+        Version 2.0.0 is rebuilt from `inputs/`; published CSVs are not edited by hand.
   - type: dropdown
     id: table
     attributes:
       label: Table
-      options: [holdings, fund_vehicles, fund_allocations, listings, firms, fund_generations, benchmark_prices, other]
+      options: [companies, rounds, round_investors, listings, post_ipo, deals, firms, funds, positions, supplements_positions, supplements_firms, supplements_funds, overrides, other]
     validations:
       required: true
   - type: input
     id: ids
     attributes:
       label: Record ID(s)
-      description: For example holding_id H0452, vehicle_id sequoia-capital--sequoia-capital-xii-l-p, or listing_id DDOG.
+      description: For example company_id moveworks, listing_id KLAR@2025, firm_id sequoia-capital, rel_id R02509, or supplement id SUP00001.
     validations:
       required: true
   - type: input
     id: field
     attributes:
       label: Field(s)
-      placeholder: stake_pct, primary_share, committed_usd_m ...
+      placeholder: stake_pct, offer_price_usd, committed_usd_m ...
     validations:
       required: true
   - type: textarea
